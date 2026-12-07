@@ -9,7 +9,7 @@ function read(): KnowledgeSnapshot {
     const raw = localStorage.getItem(KEY);
     if (raw) {
       const d = JSON.parse(raw) as Partial<KnowledgeSnapshot>;
-      return { categories: d.categories ?? [], subcategories: d.subcategories ?? [], resources: (d.resources ?? []).map((r) => ({ ...r, owner: r.owner ?? "" })) };
+      return { categories: d.categories ?? [], subcategories: d.subcategories ?? [], resources: d.resources ?? [] };
     }
   } catch {
     /* fall through to starter data */

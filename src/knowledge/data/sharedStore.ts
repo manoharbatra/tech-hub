@@ -46,7 +46,6 @@ const toResource = (d: DocSnap): KnowledgeResource => {
     categoryId: str(x.categoryId),
     subcategoryId: str(x.subcategoryId),
     title: str(x.title),
-    owner: str(x.owner),
     content: str(x.content),
     createdAt: str(x.createdAt),
     updatedAt: str(x.updatedAt) || str(x.createdAt),

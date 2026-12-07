@@ -109,8 +109,7 @@ main{padding-block:24px 64px}
 .drag-handle svg{width:20px;height:20px;fill:currentColor;stroke:none}
 .rcard.is-dragging{opacity:.45;border-style:dashed}
 .dnd-hint{color:var(--mut)}
-.rcard-foot{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px;display:flex;flex-wrap:wrap;gap:4px 18px}
-.rcard-owner b{color:var(--ink);font-weight:600}
+.rcard-foot{font-size:13px;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
 .linkified{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word;line-height:1.6}
 .linkified a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
 
@@ -134,7 +133,6 @@ main{padding-block:24px 64px}
 .rform label{display:grid;gap:5px;font-size:14px;font-weight:600}
 .rform abbr{color:var(--bad);text-decoration:none}
 .rform-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.rform-title{grid-template-columns:2fr 1fr}
 .rform textarea{min-height:240px}
 .hint{font-weight:400;color:var(--mut);font-size:13px}
 .field-error,.form-error{color:var(--bad);font-size:13px;font-weight:600}

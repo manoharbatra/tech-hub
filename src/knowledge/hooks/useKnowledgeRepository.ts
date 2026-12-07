@@ -57,7 +57,7 @@ export function useKnowledgeRepository() {
   };
 
   const saveResource = useCallback(
-    async (input: Pick<KnowledgeResource, "categoryId" | "subcategoryId" | "title" | "owner" | "content"> & { id?: string }) => {
+    async (input: Pick<KnowledgeResource, "categoryId" | "subcategoryId" | "title" | "content"> & { id?: string }) => {
       const now = new Date().toISOString();
       const existing = input.id ? snapRef.current.resources.find((r) => r.id === input.id) : undefined;
       const resource: KnowledgeResource = {
@@ -65,7 +65,6 @@ export function useKnowledgeRepository() {
         categoryId: input.categoryId,
         subcategoryId: input.subcategoryId,
         title: input.title.trim(),
-        owner: input.owner.trim(),
         content: input.content,
         createdAt: existing?.createdAt ?? now,
         updatedAt: now,

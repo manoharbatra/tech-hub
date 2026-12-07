@@ -77,14 +77,9 @@ export function ResourceCard({ resource, location, protocols, onEdit, onDelete, 
         </div>
       </header>
       <LinkifiedContent content={resource.content} protocols={protocols} className="rcard-body" />
-      {(when || resource.owner) && (
+      {when && (
         <footer className="rcard-foot">
-          {resource.owner && <span className="rcard-owner">Owner: <b>{resource.owner}</b></span>}
-          {when && (
-            <span>
-              {edited ? "Updated" : "Added"} <time dateTime={when}>{fmt(when)}</time>
-            </span>
-          )}
+          {edited ? "Updated" : "Added"} <time dateTime={when}>{fmt(when)}</time>
         </footer>
       )}
     </article>

@@ -183,7 +183,7 @@ If you change `Code.gs`, publish a new version **without changing the URL**:
 | --------------- | ------------------------------------------------------------------------------------------------ |
 | `Categories`    | `id`, `name`, `description`, `order`                                                             |
 | `Subcategories` | `id`, `categoryId`, `name`, `order`                                                              |
-| `Resources`     | `id`, `categoryId`, `subcategoryId`, `title`, `owner`, `content`, `createdAt`, `updatedAt`, `order` |
+| `Resources`     | `id`, `categoryId`, `subcategoryId`, `title`, `content`, `createdAt`, `updatedAt`, `order` |
 
 - `order` on a resource is its drag-and-drop position within its subcategory. It is empty until someone reorders that subcategory.
 - Text is stored as plain text, so content starting with `=`, `+`, `-` or `@` is never treated as a formula.
@@ -202,7 +202,7 @@ For a snapshot, use **File → Download → Microsoft Excel (.xlsx)** or **File 
 | Limit                               | Value                          | Notes                                                          |
 | ----------------------------------- | ------------------------------ | -------------------------------------------------------------- |
 | Content per resource                | 49,000 characters              | A Google Sheets cell holds at most 50,000.                     |
-| Title / Owner / Category name       | 200 / 80 / 60 characters       | Checked by the script.                                         |
+| Title / Category name               | 200 / 60 characters            | Checked by the script.                                         |
 | Refresh of other people's changes   | about 30 seconds               | Also on returning to the tab.                                  |
 | Simultaneous script runs            | about 30 (Google's limit)      | Writes take a short lock, so busy moments may show *"The sheet is busy. Please try again."* |
 | Practical size                      | a few thousand resources       | Every page load reads the whole sheet; beyond that, consider a real database. |

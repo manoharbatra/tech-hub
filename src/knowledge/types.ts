@@ -3,8 +3,6 @@ export interface KnowledgeResource {
   categoryId: string;
   subcategoryId: string;
   title: string;
-  /** Free-text owner / contact name; optional. */
-  owner: string;
   content: string;
   createdAt: string;
   updatedAt: string;

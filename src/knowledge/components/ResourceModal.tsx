@@ -8,7 +8,6 @@ export interface ResourceDraft {
   categoryId: string;
   subcategoryId: string;
   title: string;
-  owner: string;
   content: string;
 }
 
@@ -29,8 +28,8 @@ type Errors = Partial<Record<"categoryId" | "subcategoryId" | "title" | "content
 export function ResourceModal({ resource, defaults, categories, subcategories, protocols, onSave, onClose }: Props) {
   const [draft, setDraft] = useState<ResourceDraft>(() =>
     resource
-      ? { id: resource.id, categoryId: resource.categoryId, subcategoryId: resource.subcategoryId, title: resource.title, owner: resource.owner ?? "", content: resource.content }
-      : { categoryId: defaults.categoryId, subcategoryId: defaults.subcategoryId, title: "", owner: "", content: "" },
+      ? { id: resource.id, categoryId: resource.categoryId, subcategoryId: resource.subcategoryId, title: resource.title, content: resource.content }
+      : { categoryId: defaults.categoryId, subcategoryId: defaults.subcategoryId, title: "", content: "" },
   );
   const [errors, setErrors] = useState<Errors>({});
   const [saving, setSaving] = useState(false);
@@ -133,17 +132,11 @@ export function ResourceModal({ resource, defaults, categories, subcategories, p
             {err("subcategoryId")}
           </label>
         </div>
-        <div className="rform-row rform-title">
-          <label htmlFor={`${uid}-title`}>
-            <span>Title <abbr title="required">*</abbr></span>
-            <input {...field("title")} value={draft.title} onChange={(e) => set("title", e.target.value)} placeholder="e.g. React Performance Optimization" maxLength={200} />
-            {err("title")}
-          </label>
-          <label htmlFor={`${uid}-owner`}>
-            <span>Owner</span>
-            <input id={`${uid}-owner`} value={draft.owner} onChange={(e) => set("owner", e.target.value)} placeholder="Who maintains this" maxLength={80} />
-          </label>
-        </div>
+        <label htmlFor={`${uid}-title`}>
+          <span>Title <abbr title="required">*</abbr></span>
+          <input {...field("title")} value={draft.title} onChange={(e) => set("title", e.target.value)} placeholder="e.g. React Performance Optimization" maxLength={200} />
+          {err("title")}
+        </label>
         <label htmlFor={`${uid}-content`}>
           <span>Content <abbr title="required">*</abbr></span>
           <textarea

@@ -4,7 +4,7 @@
  * Tabs (created automatically by setup() or on first request):
  *   Categories     id | name | description | order
  *   Subcategories  id | categoryId | name | order
- *   Resources      id | categoryId | subcategoryId | title | owner | content | createdAt | updatedAt | order
+ *   Resources      id | categoryId | subcategoryId | title | content | createdAt | updatedAt | order
  *
  * Deploy as a Web App: Execute as "Me", Who has access "Anyone".
  *   GET   -> { ok: true, categories, subcategories, resources }
@@ -20,11 +20,11 @@ const SHEETS = {
   subcategories: { name: "Subcategories", headers: ["id", "categoryId", "name", "order"] },
   resources: {
     name: "Resources",
-    headers: ["id", "categoryId", "subcategoryId", "title", "owner", "content", "createdAt", "updatedAt", "order"],
+    headers: ["id", "categoryId", "subcategoryId", "title", "content", "createdAt", "updatedAt", "order"],
   },
 };
 
-const LIMITS = { name: 60, description: 160, title: 200, owner: 80, content: 49000, batch: 500 };
+const LIMITS = { name: 60, description: 160, title: 200, content: 49000, batch: 500 };
 const ID_RE = /^[A-Za-z0-9_-]{1,100}$/;
 
 /* ============================== ENTRY POINTS ============================= */
@@ -147,7 +147,6 @@ function resource_(p) {
     categoryId: id_(p.categoryId),
     subcategoryId: id_(p.subcategoryId),
     title: text_(p.title, "Title", LIMITS.title, true),
-    owner: text_(p.owner, "Owner", LIMITS.owner, false),
     content: text_(p.content, "Content", LIMITS.content, true),
     createdAt: text_(p.createdAt, "createdAt", 40, true),
     updatedAt: text_(p.updatedAt, "updatedAt", 40, true),

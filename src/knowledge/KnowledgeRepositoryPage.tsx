@@ -97,7 +97,7 @@ export function KnowledgeRepositoryPage({ repo, query, onQuery, selection, onSel
       .filter((r) => (!category || r.categoryId === category.id) && (!subcategory || r.subcategoryId === subcategory.id))
       .filter((r) => {
         if (!terms.length) return true;
-        const hay = `${r.title}\n${r.owner}\n${r.content}`.toLowerCase();
+        const hay = `${r.title}\n${r.content}`.toLowerCase();
         return terms.every((t) => hay.includes(t));
       })
       .sort(
@@ -229,7 +229,7 @@ export function KnowledgeRepositoryPage({ repo, query, onQuery, selection, onSel
             {query ? (
               <>
                 <h2>No resources match “{query}”</h2>
-                <p>Search looks through titles, owners and full content, including links, in {scopeLabel}.</p>
+                <p>Search looks through titles and full content, including links, in {scopeLabel}.</p>
                 <div className="empty-actions">
                   <button type="button" onClick={() => onQuery("")}>Clear search</button>
                   {(category || subcategory) && (
