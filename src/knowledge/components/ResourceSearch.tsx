@@ -48,7 +48,7 @@ export function ResourceSearch({ query, onQuery, sort, onSort, view, onView, onA
         </button>
       </div>
       <button type="button" className="pri" onClick={onAdd}>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>Add Resource
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>Contribute a Resource
       </button>
     </div>
   );
