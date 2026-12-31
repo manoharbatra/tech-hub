@@ -2,14 +2,22 @@ import { useEffect, useState } from "react";
 import { useKnowledgeRepository } from "./knowledge/hooks/useKnowledgeRepository";
 import { KnowledgeRepositoryPage, type Selection } from "./knowledge/KnowledgeRepositoryPage";
 
-/* The selection lives in the URL hash (#/knowledge/<category>/<subcategory>) so views can be linked. */
-function readHash(): Selection {
-  const [, page, c, s] = window.location.hash.split("/");
-  if (page !== "knowledge") return { categoryId: null, subcategoryId: null };
-  return { categoryId: c ? decodeURIComponent(c) : null, subcategoryId: s ? decodeURIComponent(s) : null };
+/* The hash keeps category/subcategory views and individual resources shareable. */
+function readRoute(): { selection: Selection; resourceId: string | null } {
+  const [, page, c, s, resourceId] = window.location.hash.split("/");
+  if (page !== "knowledge") return { selection: { categoryId: null, subcategoryId: null }, resourceId: null };
+  return {
+    selection: { categoryId: c ? decodeURIComponent(c) : null, subcategoryId: s ? decodeURIComponent(s) : null },
+    resourceId: resourceId ? decodeURIComponent(resourceId) : null,
+  };
 }
-function writeHash(s: Selection) {
-  const parts = ["knowledge", s.categoryId, s.categoryId && s.subcategoryId].filter((x): x is string => !!x);
+function writeHash(selection: Selection, resourceId: string | null) {
+  const parts = [
+    "knowledge",
+    selection.categoryId,
+    selection.categoryId && selection.subcategoryId,
+    selection.categoryId && selection.subcategoryId && resourceId,
+  ].filter((x): x is string => !!x);
   const hash = "#/" + parts.map(encodeURIComponent).join("/");
   if (window.location.hash !== hash) history.replaceState(null, "", hash);
 }
@@ -17,14 +25,17 @@ function writeHash(s: Selection) {
 export function App() {
   const repo = useKnowledgeRepository();
   const [query, setQuery] = useState("");
-  const [selection, setSelection] = useState<Selection>(readHash);
+  const [route, setRoute] = useState(readRoute);
+  const { selection, resourceId } = route;
 
-  useEffect(() => writeHash(selection), [selection]);
+  useEffect(() => writeHash(selection, resourceId), [selection, resourceId]);
   useEffect(() => {
-    const on = () => setSelection(readHash());
+    const on = () => setRoute(readRoute());
     window.addEventListener("hashchange", on);
     return () => window.removeEventListener("hashchange", on);
   }, []);
+  const onSelect = (next: Selection) => setRoute({ selection: next, resourceId: null });
+  const onHome = () => onSelect({ categoryId: null, subcategoryId: null });
 
   const status =
     repo.mode === "sheets"
@@ -39,7 +50,7 @@ export function App() {
     <>
       <header className="top">
         <div className="wrap bar">
-          <a className="brand" href="#/knowledge" onClick={() => setSelection({ categoryId: null, subcategoryId: null })}>
+          <a className="brand" href="#/knowledge" onClick={onHome}>
             <i>TB</i>Tech Hub
           </a>
         </div>
@@ -48,7 +59,14 @@ export function App() {
         </div>
       </header>
       <main className="wrap">
-        <KnowledgeRepositoryPage repo={repo} query={query} onQuery={setQuery} selection={selection} onSelect={setSelection} />
+        <KnowledgeRepositoryPage
+          repo={repo}
+          query={query}
+          onQuery={setQuery}
+          selection={selection}
+          onSelect={onSelect}
+          sharedResourceId={resourceId}
+        />
       </main>
     </>
   );

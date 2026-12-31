@@ -100,6 +100,18 @@ main{padding-block:24px 64px}
 .rcard-head h3{overflow-wrap:anywhere}
 .rcard-loc{font-size:12px;font-weight:600;color:var(--acc);text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px}
 .rcard-actions{display:flex;gap:6px;flex:none}
+.share-menu{position:relative}
+.share-trigger{display:inline-flex;align-items:center;justify-content:center;list-style:none;cursor:pointer}
+.share-trigger::marker{content:""}
+.share-trigger::-webkit-details-marker{display:none}
+.share-trigger svg{fill:none;stroke:currentColor}
+.share-trigger svg circle{fill:currentColor}
+.share-options{position:absolute;right:0;top:calc(100% + 6px);z-index:20;display:grid;min-width:190px;padding:6px;background:var(--bg);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow)}
+.share-options button,.share-options a{display:flex;align-items:center;gap:8px;width:100%;min-height:38px;justify-content:flex-start;border:0;border-radius:7px;background:transparent;color:var(--ink);font-size:14px;font-weight:500;line-height:1.2;text-decoration:none;padding:0 10px}
+.share-options svg{display:block;width:16px;height:16px;flex:none}
+.share-options button:hover,.share-options a:hover{background:var(--sf)}
+.share-feedback{margin:0;padding:6px 10px;border-radius:7px;background:var(--sf);color:var(--mut);font-size:13px}
+.rcard-shared{scroll-margin-block:120px;box-shadow:0 0 0 3px var(--acc),var(--shadow)}
 .rcard-body{color:var(--ink)}
 .rcard-dnd{grid-template-columns:auto 1fr;column-gap:10px}
 .rcard-dnd>:not(.drag-handle){grid-column:2}

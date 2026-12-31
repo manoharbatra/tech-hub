@@ -7,8 +7,8 @@ interface Props {
   view: "list" | "grid";
   protocols: readonly string[];
   locationOf?: (r: KnowledgeResource) => string | undefined;
-  onEdit: (r: KnowledgeResource) => void;
-  onDelete: (r: KnowledgeResource) => void;
+  shareUrlFor: (r: KnowledgeResource) => string;
+  highlightedResourceId: string | null;
   /** When set, cards show a drag handle and can be reordered. */
   onReorder?: (orderedIds: string[], moved: KnowledgeResource, position: number) => void;
 }
@@ -20,7 +20,7 @@ const move = (ids: string[], from: number, to: number) => {
   return next;
 };
 
-export function ResourceList({ resources, view, protocols, locationOf, onEdit, onDelete, onReorder }: Props) {
+export function ResourceList({ resources, view, protocols, locationOf, shareUrlFor, highlightedResourceId, onReorder }: Props) {
   /* Order shown while dragging; null when not dragging. */
   const [preview, setPreview] = useState<string[] | null>(null);
   const [dragId, setDragId] = useState<string | null>(null);
@@ -112,8 +112,8 @@ export function ResourceList({ resources, view, protocols, locationOf, onEdit, o
           resource={r}
           location={locationOf?.(r)}
           protocols={protocols}
-          onEdit={() => onEdit(r)}
-          onDelete={() => onDelete(r)}
+          shareUrl={shareUrlFor(r)}
+          highlighted={r.id === highlightedResourceId}
           dragging={r.id === dragId}
           drag={dragProps(r)}
           handle={handleFor(r, i)}

@@ -21,6 +21,7 @@ interface Props {
   onQuery: (q: string) => void;
   selection: Selection;
   onSelect: (s: Selection) => void;
+  sharedResourceId: string | null;
 }
 
 type Dialog =
@@ -55,7 +56,7 @@ const SORTERS: Record<SortKey, (a: KnowledgeResource, b: KnowledgeResource) => n
   title: (a, b) => a.title.localeCompare(b.title, undefined, { sensitivity: "base" }),
 };
 
-export function KnowledgeRepositoryPage({ repo, query, onQuery, selection, onSelect }: Props) {
+export function KnowledgeRepositoryPage({ repo, query, onQuery, selection, onSelect, sharedResourceId }: Props) {
   const { categories, subcategories, resources } = repo;
   const [sort, setSort] = useState<SortKey>("newest");
   const [view, setView] = useState<"list" | "grid">("list");
@@ -121,6 +122,17 @@ export function KnowledgeRepositoryPage({ repo, query, onQuery, selection, onSel
 
   const scopeLabel = subcategory ? subcategory.name : category ? category.name : "all resources";
   const locationOf = subcategory ? undefined : (r: KnowledgeResource) => `${catName.get(r.categoryId) ?? "Uncategorised"} › ${subName.get(r.subcategoryId) ?? "—"}`;
+  const shareUrlFor = (resource: KnowledgeResource) => {
+    const route = ["knowledge", resource.categoryId, resource.subcategoryId, resource.id]
+      .map(encodeURIComponent)
+      .join("/");
+    return `${window.location.origin}${window.location.pathname}${window.location.search}#/${route}`;
+  };
+
+  useEffect(() => {
+    if (repo.state !== "ready" || !sharedResourceId) return;
+    document.getElementById(`resource-${sharedResourceId}`)?.scrollIntoView({ behavior: "smooth", block: "center" });
+  }, [repo.state, sharedResourceId, resources]);
 
   const notify = (m: string) => {
     setToast(m);
@@ -267,8 +279,8 @@ export function KnowledgeRepositoryPage({ repo, query, onQuery, selection, onSel
               view={view}
               protocols={protocols}
               locationOf={locationOf}
-              onEdit={(r) => setDialog({ t: "resource", resource: r })}
-              onDelete={(r) => setDialog({ t: "deleteResource", resource: r })}
+              shareUrlFor={shareUrlFor}
+              highlightedResourceId={sharedResourceId}
               onReorder={canDrag ? reorder : undefined}
             />
           </>
